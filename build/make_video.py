@@ -35,10 +35,13 @@ T3 = ("Trước hết, xin giới thiệu sơ qua về tác giả và bài hát.
       "hóa thành núi và sông nơi đây. Ông cũng để lại nhiều ca khúc được yêu thích như Những cô gái "
       "quan họ, Hồ trên núi và Chảy đi sông ơi.")
 T4 = ("Về nội dung, ca khúc gợi lên hình ảnh, câu chuyện và cảm xúc về hồ Núi Cốc cùng quê hương Thái Nguyên. "
-      "Về giai điệu, khi nghe trọn vẹn cả bài hát, nhóm chúng em cảm nhận giai điệu có lúc sâu lắng, "
-      "dịu dàng như lời tự sự, và cũng có lúc trào dâng, phóng khoáng khi vút lên những quãng cao — "
-      "như mặt hồ lúc yên ả, lúc dâng sóng. Về ý nghĩa, bài hát làm nổi bật tình yêu quê hương, vẻ đẹp "
-      "của cảnh sắc và giá trị của âm nhạc trong việc lưu giữ, lan tỏa những câu chuyện địa phương. "
+      "Đánh giá giai điệu của cả bài, nhóm chúng em xin nêu ba phương diện. "
+      "Về tiết tấu, nhịp điệu mềm mại, uyển chuyển, gợi cảm giác ngồi trên thuyền, xuôi theo nhịp chèo trên mặt hồ. "
+      "Về lời ca, ngôn từ giản dị, giàu hình tượng, mang âm hưởng dân ca quan họ. "
+      "Về âm vực, giai điệu trải từ những nốt trầm ấm áp đến quãng cao phóng khoáng; "
+      "có lúc sâu lắng, dịu dàng, có lúc lại trào dâng, phóng khoáng. "
+      "Về ý nghĩa, bài hát làm nổi bật tình yêu quê hương, vẻ đẹp của cảnh sắc và giá trị của âm nhạc "
+      "trong việc lưu giữ, lan tỏa những câu chuyện địa phương. "
       "Đây là phần cảm nhận chung của nhóm về toàn bộ bài hát.")
 T5 = ("Mỗi giai điệu quê hương đều kể một câu chuyện đáng trân trọng. Một lần nữa, nhóm chúng em "
       "xin chân thành cảm ơn thầy cô và các bạn đã theo dõi bài thuyết trình.")
@@ -48,7 +51,7 @@ SCENES = [
     dict(name="s1", img="img_open.png",     d=19.5, kb=("zi",),  vo="vo_1.mp3", vo_start=3.0, text=T1),
     dict(name="s2", img="img_team.png",     d=25.6, kb=("pan",), vo="vo_2.mp3", vo_start=1.0, text=T2),
     dict(name="s3", img="img_composer.png", d=39.0, kb=("zi",),  vo="vo_3.mp3", vo_start=1.0, text=T3),
-    dict(name="s4", img="img_melody.png",   d=39.0, kb=("pan",), vo="vo_4.mp3", vo_start=1.0, text=T4),
+    dict(name="s4", img="img_melody.png",   d=50.0, kb=("pan",), vo="vo_4.mp3", vo_start=1.0, text=T4),
     dict(name="s5", img="img_end.png",      d=14.9, kb=("zo",),  vo="vo_5.mp3", vo_start=1.0, text=T5),
 ]
 XFADE = 1.0
@@ -93,13 +96,13 @@ def save(im, name):
     im.save(p)
     return p
 
-def heading_pill(text, accent=ACCENT):
-    f = font(44)
+def heading_pill(text, accent=ACCENT, size=44):
+    f = font(size)
     im, dr = new_canvas(10, 10)
     tw = dr.textlength(text, font=f)
-    w, h = int(tw + 90), 84
+    w, h = int(tw + 90), int(size * 1.9)
     im, dr = new_canvas(w, h)
-    dr.rounded_rectangle([0, 0, w - 1, h - 1], radius=42, fill=accent)
+    dr.rounded_rectangle([0, 0, w - 1, h - 1], radius=h // 2, fill=accent)
     dr.text((w / 2, h / 2 - 2), text, font=f, fill=WHITE, anchor="mm")
     return im
 
@@ -116,17 +119,19 @@ def watermark():
     return im
 
 def big_title():
-    """Scene-1 main title block."""
-    w, h = 1560, 330
+    """Scene-1 main title block (title + subtitle + creative group)."""
+    w, h = 1560, 400
     im, dr = new_canvas(w, h)
     dr.rounded_rectangle([0, 0, w - 1, h - 1], radius=36, fill=(8, 28, 38, 170))
-    t1, t2 = "GIAI ĐIỆU QUÊ HƯƠNG", "Bài thuyết trình học tập"
+    t1, t2, t3 = "GIAI ĐIỆU QUÊ HƯƠNG", "Bài thuyết trình học tập", "Nhóm sáng tạo: Tổ 7"
     f1 = fit_font(t1, True, 112, w - 120)
     f2 = font(46, bold=False)
-    dr.text((w / 2 + 3, 118 + 3), t1, font=f1, fill=(0, 0, 0, 140), anchor="mm")
-    dr.text((w / 2, 118), t1, font=f1, fill=WHITE, anchor="mm")
-    dr.text((w / 2, 236), t2, font=f2, fill=(255, 236, 200, 255), anchor="mm")
-    dr.rounded_rectangle([w / 2 - 90, 288, w / 2 + 90, 294], radius=3, fill=ACCENT)
+    f3 = font(42, bold=True)
+    dr.text((w / 2 + 3, 110 + 3), t1, font=f1, fill=(0, 0, 0, 140), anchor="mm")
+    dr.text((w / 2, 110), t1, font=f1, fill=WHITE, anchor="mm")
+    dr.text((w / 2, 222), t2, font=f2, fill=(255, 236, 200, 255), anchor="mm")
+    dr.rounded_rectangle([w / 2 - 90, 266, w / 2 + 90, 272], radius=3, fill=ACCENT)
+    dr.text((w / 2, 335), t3, font=f3, fill=(160, 230, 220, 255), anchor="mm")
     return im
 
 def question_card(text):
@@ -301,9 +306,9 @@ def build_scene(sc, idx):
     # --- cards per scene
     if idx == 0:
         t = big_title()
-        add(t, 0.5, x=(W - t.width) // 2, y=250)
+        add(t, 0.5, x=(W - t.width) // 2, y=220)
         q = question_card("Âm nhạc có thể kể câu chuyện về quê hương như thế nào?")
-        add(q, 8.6, x=(W - q.width) // 2, y=640)
+        add(q, 8.6, x=(W - q.width) // 2, y=650)
     elif idx == 1:
         top_center(heading_pill("GIỚI THIỆU NHÓM"))
         top_left(watermark())
@@ -326,30 +331,39 @@ def build_scene(sc, idx):
             ("Nhạc sĩ Phó Đức Phương",
              "Sinh năm 1944, quê ở Hưng Yên · Giải thưởng Nhà nước VHNT 2001", 4.7, 180),
             ("“Huyền thoại hồ Núi Cốc”",
-             "Ra đời năm 1982 · Cảm hứng từ hồ Núi Cốc và tích truyện dân gian", 17.7, 410),
+             "Ra đời năm 1982 · Cảm hứng từ hồ Núi Cốc và tích truyện dân gian", 18.6, 410),
             ("Tác phẩm tiêu biểu",
-             "Những cô gái quan họ · Hồ trên núi · Chảy đi sông ơi", 28.4, 640),
+             "Những cô gái quan họ · Hồ trên núi · Chảy đi sông ơi", 29.8, 640),
         ]:
             c = work_card(tt, sub)
             add(c, st, x=(W - c.width) // 2, y=yy)
     elif idx == 3:
         top_center(heading_pill("ĐÁNH GIÁ BÀI HÁT"))
         top_left(watermark())
+        # giai đoạn 1: nội dung (1.3 -> 11.9)
+        c = aspect_card("NỘI DUNG", "Hình ảnh, câu chuyện và cảm xúc về hồ Núi Cốc, quê hương Thái Nguyên.",
+                        label_color=ACCENT)
+        add(c, 1.3, end=11.9, x=(W - c.width) // 2, y=420)
+        # giai đoạn 2: ba phương diện của giai điệu cả bài (12.0 -> 33.0)
         for (lab, body, col, st, yy) in [
-            ("NỘI DUNG",
-             "Gợi lên hình ảnh, câu chuyện và cảm xúc về hồ Núi Cốc, quê hương Thái Nguyên.",
-             ACCENT, 1.3, 240),
-            ("GIAI ĐIỆU",
-             "Cảm nhận cả bài: lúc sâu lắng, dịu dàng; có lúc lại trào dâng, phóng khoáng.",
-             (37, 99, 235, 255), 7.5, 445),
-            ("Ý NGHĨA",
-             "Tình yêu quê hương, vẻ đẹp cảnh sắc và giá trị của âm nhạc địa phương.",
-             CORAL, 21.6, 650),
+            ("TIẾT TẤU",
+             "Nhịp điệu mềm mại, uyển chuyển, gợi cảm giác ngồi trên thuyền, xuôi theo nhịp chèo trên mặt hồ.",
+             ACCENT, 12.0, 170),
+            ("LỜI CA",
+             "Ngôn từ giản dị, giàu hình tượng, mang âm hưởng dân ca quan họ.",
+             (37, 99, 235, 255), 18.9, 390),
+            ("ÂM VỰC",
+             "Trải từ nốt trầm ấm áp đến quãng cao phóng khoáng; có lúc sâu lắng, có lúc trào dâng.",
+             CORAL, 23.8, 610),
         ]:
             c = aspect_card(lab, body, label_color=col)
-            add(c, st, x=(W - c.width) // 2, y=yy)
+            add(c, st, end=33.0, x=(W - c.width) // 2, y=yy)
+        # giai đoạn 3: ý nghĩa (33.1 -> hết)
+        c = aspect_card("Ý NGHĨA", "Tình yêu quê hương, vẻ đẹp cảnh sắc và giá trị của âm nhạc địa phương.",
+                        label_color=CORAL)
+        add(c, 33.1, x=(W - c.width) // 2, y=420)
         chip = note_chip("Cảm nhận chung của nhóm về toàn bộ bài hát")
-        add(chip, 31.2, x=(W - chip.width) // 2, y=852)
+        add(chip, 42.6, x=(W - chip.width) // 2, y=852)
     else:
         top_center(heading_pill("LỜI KẾT"))
         top_left(watermark())
@@ -370,7 +384,7 @@ def build_scene(sc, idx):
         acc_chars += len(ln)
         b = t0 + vo_dur * acc_chars / total
         im = subtitle_png(ln)
-        add(im, max(a - 0.12, 0), min(b + 0.28, d), tag="_sub",
+        add(im, max(a - 0.10, 0), min(b + 0.05, d), tag="_sub",
             x=(W - im.width) // 2, y=H - im.height - 36)
 
     # --- assemble filter graph
